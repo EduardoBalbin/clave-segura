@@ -1,0 +1,10 @@
+{
+  "name": "clave-segura",
+  "version": "1.0.0",
+  "description": "Verificador y generador de contraseñas que funciona 100 % en el navegador",
+  "private": true,
+  "scripts": {
+    "test": "node --test"
+  },
+  "license": "MIT"
+}

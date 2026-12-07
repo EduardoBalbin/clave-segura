@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Política de seguridad de contenido: solo se permite código propio y la API de filtraciones -->
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src https://api.pwnedpasswords.com; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Verifica la fuerza de tu contraseña, revisa si fue filtrada y genera contraseñas seguras sin enviar tu clave a ningún servidor.">
+  <title>ClaveSegura · Verificador y generador de contraseñas</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hero">
+    <h1>🔐 ClaveSegura</h1>
+    <p>Mide la fuerza de tu contraseña, revisa si apareció en filtraciones y genera claves seguras.
+       <strong>Tu contraseña nunca sale de tu navegador.</strong></p>
+  </header>
+
+  <main>
+    <!-- 1. Verificador -->
+    <section class="card" aria-labelledby="t-verificar">
+      <h2 id="t-verificar">1. Verifica tu contraseña</h2>
+
+      <div class="input-row">
+        <input id="password" type="password" autocomplete="off" spellcheck="false"
+               placeholder="Escribe una contraseña para analizar" aria-describedby="nivel">
+        <button id="toggle" type="button" class="btn-secondary" aria-pressed="false">Mostrar</button>
+      </div>
+
+      <div class="meter" aria-hidden="true"><div id="meter-bar"></div></div>
+      <p id="nivel" class="nivel" aria-live="polite">Escribe una contraseña para empezar.</p>
+
+      <dl class="stats">
+        <div><dt>Longitud</dt><dd id="s-largo">0</dd></div>
+        <div><dt>Entropía estimada</dt><dd id="s-entropia">0 bits</dd></div>
+        <div><dt>Tiempo para romperla*</dt><dd id="s-tiempo">—</dd></div>
+      </dl>
+
+      <ul id="consejos" class="consejos"></ul>
+
+      <div class="breach">
+        <button id="btn-filtracion" type="button">¿Fue filtrada?</button>
+        <p id="filtracion-resultado" aria-live="polite"></p>
+      </div>
+
+      <p class="nota">* Supone un ataque fuera de línea de 10 mil millones de intentos por segundo.
+        La revisión de filtraciones usa <em>k-anonimato</em>: solo se envían los primeros 5 caracteres
+        del hash SHA-1 de tu clave, nunca la clave.</p>
+    </section>
+
+    <!-- 2. Generador -->
+    <section class="card" aria-labelledby="t-generar">
+      <h2 id="t-generar">2. Genera una contraseña segura</h2>
+
+      <form id="form-generar" class="opciones" novalidate>
+        <label>Longitud: <output id="largo-valor">16</output>
+          <input id="largo" type="range" min="8" max="64" value="16">
+        </label>
+        <label><input type="checkbox" id="op-minus" checked> Minúsculas (a-z)</label>
+        <label><input type="checkbox" id="op-mayus" checked> Mayúsculas (A-Z)</label>
+        <label><input type="checkbox" id="op-num" checked> Números (0-9)</label>
+        <label><input type="checkbox" id="op-sim" checked> Símbolos (!@#…)</label>
+        <label><input type="checkbox" id="op-ambiguos"> Evitar caracteres parecidos (O/0, l/1)</label>
+      </form>
+
+      <div class="input-row">
+        <input id="generada" type="text" readonly aria-label="Contraseña generada">
+        <button id="btn-generar" type="button">Generar</button>
+        <button id="btn-copiar" type="button" class="btn-secondary">Copiar</button>
+      </div>
+      <p id="copiado" class="nota" aria-live="polite"></p>
+    </section>
+
+    <!-- 3. Aprende -->
+    <section class="card" aria-labelledby="t-aprende">
+      <h2 id="t-aprende">3. ¿Cómo funciona?</h2>
+      <ul class="aprende">
+        <li><strong>Entropía:</strong> mide cuántas combinaciones posibles tiene la clave. Cada bit extra duplica el trabajo del atacante.</li>
+        <li><strong>Hash SHA-1 + k-anonimato:</strong> se calcula el hash de la clave en tu navegador y solo se consulta un prefijo de 5 caracteres a la API de Have I Been Pwned.</li>
+        <li><strong>Generador criptográfico:</strong> usa <code>crypto.getRandomValues()</code>, no <code>Math.random()</code>, que es predecible.</li>
+        <li><strong>CSP:</strong> la página declara una política de seguridad que bloquea scripts externos.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>Proyecto educativo de seguridad web · Código abierto (MIT)</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
